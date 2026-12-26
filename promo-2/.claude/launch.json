@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "promo-2", "runtimeExecutable": "npx", "runtimeArgs": ["-y", "serve@14", "-l", "8794", "--no-clipboard", "."], "port": 8794 }
+  ]
+}
