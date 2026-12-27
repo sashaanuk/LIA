@@ -1,0 +1,42 @@
+.hero{cursor:grab}.hero:active{cursor:grabbing}
+.copy{position:absolute;inset:clamp(92px,13vh,120px) var(--pad) auto;display:grid;justify-items:center;text-align:center;gap:clamp(12px,2vh,20px)}
+.copy h1 .big{font-size:min(8.4vw,15vh)}.copy h1 .sm{margin-inline:auto;max-width:none;margin-top:.35em}
+.copy .act{justify-content:center;margin-top:4px}
+.dlg{position:absolute;bottom:clamp(24px,5vh,52px)}
+.d1{left:calc(50% - min(39vw,560px));width:min(330px,25vw)}.d2{left:auto;right:calc(50% - min(39vw,560px));width:min(400px,29vw)}
+.lead{position:absolute;display:none}
+@media(max-width:760px){.copy{inset:92px 20px auto}.dlg{left:20px;right:20px;width:auto;bottom:22px}.d1{bottom:150px}.dlg .msg{font-size:14.5px}}
+<!--=-->
+<section class="hero dark" id="top">{{CV}}{{HDR}}
+<div class="copy">{{H1}}{{SUB}}{{ACT}}</div>
+<div class="dlg d1 in" style="--d:10"><p class="who">Владелец студии</p><p class="msg g" style="align-self:flex-start">{{Q}}</p></div>
+<div class="dlg d2 in" style="--d:15"><p class="who">LIA, 23:47</p><p class="msg l">{{A}}</p></div>
+</section>
+<!--=-->
+let rot=0,vel=0,dn=null;LIA.hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a'))dn=e.clientX});
+addEventListener('pointermove',e=>{if(dn!=null){vel+=(e.clientX-dn)*.0002;dn=e.clientX}});addEventListener('pointerup',()=>dn=null);
+LIA.run({ratio:1.5,dur:3.4,idle:t=>[.5+.2*Math.sin(t*.2),.6],
+ frame(p,t,k,s){vel*=.95;rot+=vel;const c=LIA.hero.querySelector('.copy');return{hz:Math.max(.3,Math.min(s.w<760?.46:.5,1-(c.offsetTop+c.offsetHeight+22)/s.h)),rot:rot+t*.022,mob:s.w<760?1:0}},
+ frag:`uniform float rot,mob,hz;
+vec3 M(float i,vec2 q){q.x=abs(fract(q.x*.5)*2.-1.);return G(i,q);}
+void main(){vec2 uv=gl_FragCoord.xy/res;float a=res.x/res.y;vec2 p=vec2((uv.x-.5)*a,uv.y);
+ float R=mix(max(1.02,a*.62),.95,mob),top=hz*mix(.35,1.,intro);vec2 d=p-vec2(0.,top-R);float r=length(d)/R;
+ vec2 lg=normalize(vec2((mouse.x-.5)*1.6,1.));
+ float k=mod(time*.09,4.),f=smoothstep(.5,1.,fract(k));
+ float A=k<1.?9.:k<2.?8.:k<3.?7.:10.,B=k<1.?8.:k<2.?7.:k<3.?10.:9.;
+ float side=pow(max(0.,dot(normalize(d),lg)),6.);
+ vec3 warm=mix(mix(vec3(1.,.42,.08),vec3(1.,.36,.06),0.),vec3(1.,.13,.08),smoothstep(1.,2.5,k)*(1.-smoothstep(2.6,3.4,k)));
+ float o=max(r-1.,0.)*R;
+ vec3 c=vec3(.012,.018,.05);
+ c+=warm*(exp(-o*26.)*.75+exp(-o*7.)*.30)*(.25+.9*side)*intro;
+ c+=vec3(.05,.16,.62)*exp(-o*3.2)*.42*intro;
+ float st=hs(floor(gl_FragCoord.xy/2.));c+=step(.9987,st)*(.25+.5*hs(floor(gl_FragCoord.xy/2.)+3.))*smoothstep(.02,.25,o);
+ float soft=mix(.0025,.05,smoothstep(.93,1.,dot(normalize(d),normalize(vec2(sin(time*.17)*1.1,1.)))));
+ float m=1.-smoothstep(1.-soft,1.+.0015,r);
+ if(m>0.){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(d/R,z);
+  vec2 q=vec2(atan(n.x,n.z)*.62+rot,.5+(asin(n.y)-.95)*.9);
+  q+=vec2(.05*sin(q.y*5.+time*.2),.06*sin(q.x*4.-time*.16));
+  vec3 s=mix(M(A,q)*mix(vec3(1.),TN(A),.7*smoothstep(.4,.95,lum(M(A,q)))),M(B,q+.05)*mix(vec3(1.),TN(B),.7*smoothstep(.4,.95,lum(M(B,q+.05)))),f);s=tame(s,.85);
+  float fr=pow(1.-z,2.4);s=s*(.55+.5*z)+warm*fr*side*.95+vec3(.10,.25,.85)*fr*.35*(1.-side);
+  s*=mix(1.,.72,smoothstep(.32,.0,uv.y));c=mix(c,s,m);}
+ gl_FragColor=vec4(grain(c,.075),1.);}`});

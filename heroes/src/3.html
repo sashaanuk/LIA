@@ -1,0 +1,42 @@
+.copy{position:absolute;inset:auto var(--pad) clamp(26px,4.4vh,48px)}
+.copy h1 .big{font-size:min(10.4vw,22vh)}
+.copy .row{display:grid;grid-template-columns:1.1fr 1.1fr auto;gap:20px 50px;align-items:end;margin-top:clamp(14px,2.6vh,28px)}
+.copy .sm{font-size:clamp(20px,2.35vw,38px);font-weight:600;line-height:1.14}
+.txt{display:grid;gap:8px}
+.row .act{flex-direction:column;align-items:flex-start;gap:14px}
+.talk{position:absolute;top:112px;left:0;width:min(33vw,460px);padding:0 24px;will-change:transform;pointer-events:none}
+.talk .dlg{width:100%;transition:opacity .25s,transform .6s var(--expo)}
+.talk.off .dlg{opacity:0;transform:translateY(14px)}
+@media(max-width:760px){.copy{inset:auto 20px 20px}.copy .row{grid-template-columns:1fr;gap:12px}.txt .lead{display:none}.row .act{width:100%}.talk{top:86px;width:78vw;padding:0 14px}.talk .msg{font-size:14px}}
+<!--=-->
+<section class="hero dark" id="top">{{CV}}{{HDR}}
+<div class="talk off" aria-hidden="true"><div class="dlg"><p class="who r"></p><p class="msg g"></p><p class="who"></p><p class="msg l"></p></div></div>
+<div class="copy"><h1 aria-label="AI-администратор для студий лазерной эпиляции на YCLIENTS">{{BIG}}</h1><div class="row"><p class="sm in" style="--d:2" aria-hidden="true">для&nbsp;студий лазерной эпиляции на&nbsp;YCLIENTS</p><div class="txt">{{SUB}}{{LEAD}}</div>{{ACT}}</div></div>
+</section>
+<!--=-->
+const N=11,ord=[1,3,10,6,5,7,0,9,4,8,2],talk=document.querySelector('.talk'),p4=talk.querySelectorAll('p');
+const w=Array(N).fill(1/N),v=Array(N).fill(0);let act=-1,since=0,x0=0;
+LIA.run({dur:2.4,ease:.12,idle:t=>[((Math.floor(t/4.2)*4+3)%11+.5)/11,.7],
+ frame(p,t,k,s){const mob=s.w<760,big=mob?.46:Math.min(.34,470/s.w);
+  // полоса под курсором раскрывается, соседние чуть шире остальных
+  const c=Math.max(0,Math.min(N-1,Math.floor(p.tx*N)));let tot=0;
+  const g=w.map((_,i)=>{const d=Math.abs(i-c);const a=t<1.4&&!LIA.reduce?1:d===0?big*N/(1-big)*.92:d===1?1.25:mob?.35:.95;tot+=a;return a});
+  let e=0;const ed=[0];for(let i=0;i<N;i++){w[i]+=(g[i]/tot-w[i])*(LIA.reduce?1:.075);e+=w[i];ed.push(e)}
+  if(c!==act){act=c;since=t;talk.classList.add('off')}
+  else if(talk.classList.contains('off')&&(t-since>.55&&t>2||LIA.reduce)){const q=LIA.TALK[(c*3+6)%11],own=q[0]==='23:47';p4[0].textContent=own?'Владелец студии':'Гость, '+q[0];p4[1].textContent=q[1];p4[2].textContent='LIA, '+q[0];p4[3].textContent=q[2];talk.classList.remove('off')}
+  const mid=(ed[c]+ed[c+1])/2*s.w,tw=talk.offsetWidth;x0=Math.max(0,Math.min(s.w-tw,mid-tw/2));talk.style.transform=`translateX(${x0.toFixed(1)}px)`;
+  return{ed,idx:ord,hot:c}},
+ frag:`uniform float ed[12];uniform float idx[11];uniform float hot;
+void main(){vec2 uv=gl_FragCoord.xy/res;float a=res.x/res.y;float id=0.,fi=0.,l=0.,r=1.;
+ for(int i=0;i<11;i++){if(uv.x>=ed[i]&&uv.x<ed[i+1]){id=idx[i];fi=float(i);l=ed[i];r=ed[i+1];}}
+ float x=(uv.x-l)/max(r-l,.0001),W=(r-l)*a;
+ vec2 q=vec2(.40+(x-.5)*max(W/1.7778,.10)*.95+(x-.5)*abs(x-.5)*.30,uv.y*.9+.05);
+ if(id==6.)q.x+=.05;if(id==5.)q.x+=.18;if(id==8.)q.x+=.14;
+ q=flow(q,time*.3+fi*1.7,.9);q.y+=.10*sin(time*.21+fi*2.1);
+ vec3 c=GT(id,q,.75);c=tame(c,.92);
+ c*=.80+.28*smoothstep(0.,.5,x)-.30*smoothstep(.72,1.,x);
+ float d=1.-smoothstep(.12,.72,uv.y);c=mix(c,c*vec3(.30,.30,.34),d*.86);c*=mix(1.,.55,smoothstep(.86,1.,uv.y));
+ if(fi==hot)c=mix(c,c*mix(vec3(1.),TN(id),.5*smoothstep(.3,.9,lum(c)))*.86,smoothstep(.4,.6,uv.y));
+ float up=clamp(intro*1.9-fract(fi*.618)*.85,0.,1.);up=1.-pow(1.-up,3.);
+ float m=smoothstep(up+.002,up-.002,uv.y)*step(.001,up);
+ c=mix(vec3(.024,.039,.094),c,m);gl_FragColor=vec4(grain(c,.09),1.);}`});

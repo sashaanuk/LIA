@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<script>document.documentElement.classList.add('js')</script><title>LIA · первый экран 3: Полосы</title><link rel="icon" href="favicon.svg"><link rel="preload" href="fonts/Raleway.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="base.css"><style>.copy{position:absolute;inset:auto var(--pad) clamp(26px,4.4vh,48px)}
+.copy h1 .big{font-size:min(10.4vw,22vh)}
+.copy .row{display:grid;grid-template-columns:1.1fr 1.1fr auto;gap:20px 50px;align-items:end;margin-top:clamp(14px,2.6vh,28px)}
+.copy .sm{font-size:clamp(20px,2.35vw,38px);font-weight:600;line-height:1.14}
+.txt{display:grid;gap:8px}
+.row .act{flex-direction:column;align-items:flex-start;gap:14px}
+.talk{position:absolute;top:112px;left:0;width:min(33vw,460px);padding:0 24px;will-change:transform;pointer-events:none}
+.talk .dlg{width:100%;transition:opacity .25s,transform .6s var(--expo)}
+.talk.off .dlg{opacity:0;transform:translateY(14px)}
+@media(max-width:760px){.copy{inset:auto 20px 20px}.copy .row{grid-template-columns:1fr;gap:12px}.txt .lead{display:none}.row .act{width:100%}.talk{top:86px;width:78vw;padding:0 14px}.talk .msg{font-size:14px}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" overflow="visible">
+<path d="M81.03,165.55v103.99c0,2.79,2.26,5.04,5.04,5.04h72.06c2.79,0,5.04,2.26,5.04,5.04l0,0c0,2.79-2.26,5.04-5.04,5.04H72.11c-2.79,0-5.04-2.26-5.04-5.04V165.55c0-2.79,2.26-5.04,5.04-5.04h3.88C78.77,160.51,81.03,162.76,81.03,165.55z"/>
+<path d="M415.21,163.62l52.15,112.62c1.77,3.83-1.02,8.2-5.24,8.2h-2.27c-2.25,0-4.29-1.31-5.24-3.35l-14.77-31.91c-0.94-2.04-2.99-3.35-5.24-3.35h-59.35c-2.26,0-4.31,1.32-5.25,3.37l-14.58,31.86c-0.94,2.05-2.99,3.37-5.25,3.37h-1.95c-4.24,0-7.03-4.42-5.22-8.25l53.46-112.62c0.96-2.01,2.99-3.3,5.21-3.3h8.27C412.22,160.28,414.26,161.58,415.21,163.62zM429.96,227.63l-19.54-43.89c-2.02-4.53-8.44-4.58-10.52-0.07l-20.25,43.89c-1.76,3.83,1.03,8.19,5.24,8.19h39.8C428.87,235.75,431.66,231.45,429.96,227.63z"/>
+<path d="M288.6,165.15L288.6,165.15c0-2.69-2.18-4.87-4.87-4.87h-21.85h-13.96h-21.85c-2.69,0-4.87,2.18-4.87,4.87v0c0,2.69,2.18,4.87,4.87,4.87h16.98c2.69,0,4.87,2.18,4.87,4.87v94.96c0,2.69-2.18,4.87-4.87,4.87h-16.98c-2.69,0-4.87,2.18-4.87,4.87l0,0c0,2.69,2.18,4.87,4.87,4.87h21.85h13.96h21.85c2.69,0,4.87-2.18,4.87-4.87l0,0c0-2.69-2.18-4.87-4.87-4.87h-16.98c-2.69,0-4.87-2.18-4.87-4.87v-94.96c0-2.69,2.18-4.87,4.87-4.87h16.98C286.42,170.01,288.6,167.83,288.6,165.15z"/>
+<path d="M348.69,55.2c-0.43-0.04-0.86-0.07-1.28-0.11c-1.3-0.11-2.64-0.23-3.97-0.28c-2.79-0.1-5.58-0.18-8.38-0.26c-4.55-0.13-9.26-0.26-13.88-0.49c-14.47-0.72-29.04-2.94-43.32-6.58c-7.35-1.88-12.23-6.07-14.94-12.83c-1.38-3.44-2.9-6.88-4.38-10.21c-0.52-1.17-1.04-2.34-1.55-3.51c-0.09-0.2-0.18-0.39-0.29-0.58c-0.18-0.33-0.55-0.5-0.92-0.43c-0.37,0.07-0.65,0.36-0.7,0.73c-0.1,0.72-0.13,1.43-0.15,2.12c-0.02,0.48-0.04,0.95-0.08,1.43c-0.16,1.73-0.3,3.46-0.44,5.2c-0.41,4.99-0.84,10.16-1.56,15.19c-0.76,5.3-4.84,9.42-10.16,10.25c-3.74,0.58-7.36,0.79-10.77,0.62c-6.67-0.34-13.45-0.8-20.01-1.24c-5.04-0.34-10.25-0.7-15.38-0.99c-9.82-0.57-34.95-0.52-36.28,1.66c-0.11,0.19-0.12,0.39,0,0.59l0.05,0.09l0.09,0.04c0.58,0.23,1.17,0.35,1.81,0.38c2.96,0.12,5.93,0.23,8.89,0.33c5.82,0.21,11.84,0.43,17.75,0.73c14.6,0.74,29.16,2.97,43.3,6.62c7.13,1.84,11.9,5.91,14.59,12.43c1.13,2.75,2.3,5.43,3.19,7.45c0.17,0.39,0.34,0.77,0.52,1.16c0.29,0.66,0.59,1.31,0.87,1.97c0.58,1.37,1.2,2.74,1.84,4.08c0.05,0.1,0.09,0.19,0.14,0.26c0.15,0.24,0.37,0.35,0.67,0.35c0,0,0,0,0.01,0c0.3,0,0.55-0.14,0.7-0.38c0.18-0.3,0.17-0.65,0.16-0.95c0-0.09-0.01-0.18,0-0.27c0.03-0.69,0.07-1.37,0.12-2.06c0.07-0.92,0.15-1.83,0.23-2.75l0.23-2.74c0.21-2.48,0.42-5.05,0.67-7.57c0.33-3.43,0.66-6.27,1.04-8.94c0.74-5.21,4.21-8.56,9.79-9.42c3.86-0.6,7.76-0.8,11.58-0.61c4.63,0.23,9.34,0.59,13.89,0.93c6.95,0.52,14.14,1.06,21.22,1.19c8.25,0.15,16.65-0.16,24.77-0.47c3.37-0.13,6.86-0.26,10.29-0.36c0.47-0.01,0.84-0.39,0.84-0.86C349.49,55.61,349.15,55.24,348.69,55.2z"/>
+</symbol></svg>
+
+<section class="hero dark" id="top"><canvas aria-hidden="true"></canvas><header class="hdr"><a href="../brandbook-3/vq/" aria-label="LIA"><svg viewBox="60 14 414 276" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg></a>
+<nav aria-label="Разделы"><a href="../brandbook-3/vq/#primery">Примеры</a><a href="../brandbook-3/vq/#kak">Как работает</a><a href="../brandbook-3/vq/#kto">Кто мы</a><a href="../brandbook-3/vq/#voprosy">Вопросы</a></nav>
+<a class="btn" target="_blank" rel="noopener" href="https://t.me/lia_ai_team_bot?start=site_hero">Оставить заявку</a></header>
+<div class="talk off" aria-hidden="true"><div class="dlg"><p class="who r"></p><p class="msg g"></p><p class="who"></p><p class="msg l"></p></div></div>
+<div class="copy"><h1 aria-label="AI-администратор для студий лазерной эпиляции на YCLIENTS"><span class="big"><b>AI-администратор</b></span></h1><div class="row"><p class="sm in" style="--d:2" aria-hidden="true">для&nbsp;студий лазерной эпиляции на&nbsp;YCLIENTS</p><div class="txt"><p class="sub in" style="--d:4">Опыт лидеров ниши. Голос&nbsp;вашего&nbsp;бренда.</p><p class="lead in" style="--d:5">LIA помогали создавать предприниматели из&nbsp;сферы лазерной эпиляции&nbsp;— она обучена на&nbsp;их&nbsp;опыте.</p></div><div class="act in" style="--d:6"><a class="btn" target="_blank" rel="noopener" href="https://t.me/lia_ai_team_bot?start=site_hero">Подключить бизнес</a><a class="more" href="../brandbook-3/vq/#primery"><span class="f">Посмотрите примеры реальных переписок</span><span class="s">Примеры переписок</span></a></div></div></div>
+</section>
+
+<nav class="bar" aria-label="Варианты"><a href="1.html">1</a><a href="2.html">2</a><a href="3.html" aria-current=page>3</a><a href="4.html">4</a><a href="5.html">5</a><a href="6.html">6</a><a href="7.html">7</a><a href="8.html">8</a><b>Полосы</b><a class="all" href="./">Все варианты</a></nav>
+<script src="base.js"></script>
+<script>
+const N=11,ord=[1,3,10,6,5,7,0,9,4,8,2],talk=document.querySelector('.talk'),p4=talk.querySelectorAll('p');
+const w=Array(N).fill(1/N),v=Array(N).fill(0);let act=-1,since=0,x0=0;
+LIA.run({dur:2.4,ease:.12,idle:t=>[((Math.floor(t/4.2)*4+3)%11+.5)/11,.7],
+ frame(p,t,k,s){const mob=s.w<760,big=mob?.46:Math.min(.34,470/s.w);
+  // полоса под курсором раскрывается, соседние чуть шире остальных
+  const c=Math.max(0,Math.min(N-1,Math.floor(p.tx*N)));let tot=0;
+  const g=w.map((_,i)=>{const d=Math.abs(i-c);const a=t<1.4&&!LIA.reduce?1:d===0?big*N/(1-big)*.92:d===1?1.25:mob?.35:.95;tot+=a;return a});
+  let e=0;const ed=[0];for(let i=0;i<N;i++){w[i]+=(g[i]/tot-w[i])*(LIA.reduce?1:.075);e+=w[i];ed.push(e)}
+  if(c!==act){act=c;since=t;talk.classList.add('off')}
+  else if(talk.classList.contains('off')&&(t-since>.55&&t>2||LIA.reduce)){const q=LIA.TALK[(c*3+6)%11],own=q[0]==='23:47';p4[0].textContent=own?'Владелец студии':'Гость, '+q[0];p4[1].textContent=q[1];p4[2].textContent='LIA, '+q[0];p4[3].textContent=q[2];talk.classList.remove('off')}
+  const mid=(ed[c]+ed[c+1])/2*s.w,tw=talk.offsetWidth;x0=Math.max(0,Math.min(s.w-tw,mid-tw/2));talk.style.transform=`translateX(${x0.toFixed(1)}px)`;
+  return{ed,idx:ord,hot:c}},
+ frag:`uniform float ed[12];uniform float idx[11];uniform float hot;
+void main(){vec2 uv=gl_FragCoord.xy/res;float a=res.x/res.y;float id=0.,fi=0.,l=0.,r=1.;
+ for(int i=0;i<11;i++){if(uv.x>=ed[i]&&uv.x<ed[i+1]){id=idx[i];fi=float(i);l=ed[i];r=ed[i+1];}}
+ float x=(uv.x-l)/max(r-l,.0001),W=(r-l)*a;
+ vec2 q=vec2(.40+(x-.5)*max(W/1.7778,.10)*.95+(x-.5)*abs(x-.5)*.30,uv.y*.9+.05);
+ if(id==6.)q.x+=.05;if(id==5.)q.x+=.18;if(id==8.)q.x+=.14;
+ q=flow(q,time*.3+fi*1.7,.9);q.y+=.10*sin(time*.21+fi*2.1);
+ vec3 c=GT(id,q,.75);c=tame(c,.92);
+ c*=.80+.28*smoothstep(0.,.5,x)-.30*smoothstep(.72,1.,x);
+ float d=1.-smoothstep(.12,.72,uv.y);c=mix(c,c*vec3(.30,.30,.34),d*.86);c*=mix(1.,.55,smoothstep(.86,1.,uv.y));
+ if(fi==hot)c=mix(c,c*mix(vec3(1.),TN(id),.5*smoothstep(.3,.9,lum(c)))*.86,smoothstep(.4,.6,uv.y));
+ float up=clamp(intro*1.9-fract(fi*.618)*.85,0.,1.);up=1.-pow(1.-up,3.);
+ float m=smoothstep(up+.002,up-.002,uv.y)*step(.001,up);
+ c=mix(vec3(.024,.039,.094),c,m);gl_FragColor=vec4(grain(c,.09),1.);}`});
+</script></body></html>
