@@ -464,3 +464,6 @@ body.is-loading .hdr{visibility:hidden}
 .faq-card-t li{position:relative;padding:.3rem 0 .3rem 2.4rem}
 .faq-card-t li::before{content:'';position:absolute;left:0;top:1.5rem;width:1.4rem;height:1px;background:currentColor}
 .faq-card-t b{color:#fff}
+
+/* карточка переписки в «Не придумывает»: отступ слева терялся из-за правила колонок */
+#pochemu>.two.why2>.card-chat{padding:4.4rem}
