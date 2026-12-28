@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- Промо-сайт LIA, версия 6. Файл собирает build.py: тексты и переписки берутся дословно из лендинга. Правьте template.html, не index.html. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LIA — AI-администратор для студий лазерной эпиляции на YCLIENTS</title>
+<link rel="preload" href="fonts/Raleway.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+{{SYMBOLS}}
+
+
+<header class="hdr" id="hdr">
+<a class="hdr-logo" href="#top" aria-label="LIA"><svg viewBox="60 14 414 276" fill="currentColor"><use href="#logo"/></svg></a>
+<nav class="hdr-nav mono"><a href="#primery">примеры</a><a href="#kak">как работает</a><a href="#kto">кто мы</a><a href="#voprosy">вопросы</a></nav>
+<a class="btn btn-sm" target="_blank" rel="noopener" href="{{TG_header}}">оставить заявку</a>
+</header>
+
+<main id="main">
+
+<!-- 01 + 02 · первый экран: окно со светом раскрывается на весь экран, внутри играет главная переписка -->
+<section class="intro" id="top">
+<div class="intro-pin">
+<div class="hero-txt">
+<h1 class="d" data-lines>AI-администратор</h1>
+<p class="t hero-2" data-lines>для&nbsp;студий лазерной эпиляции на&nbsp;YCLIENTS</p>
+</div>
+<div class="hero-side" data-fade>
+<p>Опыт лидеров ниши. Голос&nbsp;вашего&nbsp;бренда.</p>
+<p class="dim">LIA помогали создавать предприниматели из&nbsp;сферы лазерной эпиляции&nbsp;— она обучена на&nbsp;их&nbsp;опыте.</p>
+<div class="act"><a class="btn magnet" target="_blank" rel="noopener" href="{{TG_hero}}">подключить бизнес</a><a class="lnk mono" href="#primery">Посмотрите примеры реальных переписок ↓</a></div>
+</div>
+<div class="win" id="win">
+<canvas class="glc" id="gl" data-tex="bend" aria-hidden="true"></canvas>
+<div class="win-intro" id="winIntro" aria-hidden="true"><svg viewBox="60 14 414 276" fill="currentColor"><use href="#logo"/></svg><p class="mono"><span id="preN">000</span></p></div>
+<div class="win-hero" id="winHero">
+<div class="frame"><i></i><i></i><i></i><i></i>
+<div class="chat">
+<p class="who">Владелец студии</p>
+<p class="msg g">Кто ответит моим гостям в&nbsp;нерабочее время?</p>
+<p class="who l">LIA, 23:47</p>
+<p class="msg l">Здравствуйте! Меня зовут LIA, я&nbsp;отвечу даже на&nbsp;нестандартные вопросы гостя и&nbsp;доведу его до&nbsp;записи!</p>
+</div>
+</div>
+</div>
+<div class="win-demo" id="primery">
+<h2 class="h" id="demoH">{{H_primery}}</h2>
+{{DEMO}}
+</div>
+</div>
+</div>
+</section>
+
+<!-- шесть переписок: список слева, окна справа -->
+<section class="sec cases-sec">
+<div class="rule"><span class="mono">примеры</span><span class="mono">LIA / 02</span></div>
+<div class="cases">
+<ol class="cases-nav" id="casesNav">{{EX_NAV}}</ol>
+<div class="cases-list">{{EX_CARDS}}</div>
+</div>
+</section>
+
+<!-- 03 · почему не подведёт: счётчик, в который слетаются вопросы гостей -->
+<section class="sec" id="pochemu">
+<div class="rule"><span class="mono">почему не подведёт</span><span class="mono">LIA / 03</span></div>
+<div class="kscene" id="kscene">
+<h2 class="d" data-lines>{{H_pochemu}}</h2>
+<div class="odo d" id="odo" aria-hidden="true"></div>
+<div class="kq" id="kq">{{QS}}</div>
+<div class="why-t"><h3 class="t" data-lines>{{WHY1_H}}</h3><div data-fade>{{WHY1_P}}</div></div>
+</div>
+<div class="two why2">
+<div class="why-t"><h3 class="t" data-lines>{{WHY2_H}}</h3><div data-fade>{{WHY2_P}}</div></div>
+<div class="g bg-crimson card-chat" data-reveal>{{WHY2_CHAT}}</div>
+</div>
+</section>
+
+<!-- 04 + 05 · одна история: слева текст, справа окно, где точки-обращения теряются, а с LIA становятся записями -->
+<section class="sec story" id="boli">
+<div class="rule"><span class="mono">что мешает расти</span><span class="mono">LIA / 04</span></div>
+<div class="story-grid">
+<div class="story-txt">
+<div class="story-lead" data-stage>
+<h2 class="h" data-lines>{{H_boli}}</h2>
+<div class="pain-top"><p data-fade>{{BOLI_LEAD}}</p>{{CHAIN}}</div>
+</div>
+<ul class="pains">{{PAINS}}</ul>
+<div class="scrubs">
+<p class="h scrub" data-scrub data-stage>{{SCRUB1}}</p>
+<p class="h scrub" data-scrub data-stage>{{SCRUB2}}</p>
+</div>
+<div class="chto" id="chto">
+<h2 class="h" data-lines data-stage>{{H_chto}}</h2>
+<div class="ben">{{BEN}}</div>
+<div class="see-t" data-stage><h3 class="t" data-lines>Вы видите картину целиком:</h3>{{SEE_DASH}}</div>
+</div>
+</div>
+<div class="story-vis">
+<div class="sv g" id="sv">
+<div class="sv-bg bg-red-wave"></div><div class="sv-bg bg-bend" id="svBlue"></div>
+<canvas id="svC" aria-hidden="true"></canvas>
+<p class="sv-leg mono"><span><i></i>Обращения <b id="svA">240</b></span><span id="svLegB"><i class="o"></i><em id="svL">Потери</em> <b id="svB">0</b></span></p>
+<ul class="sv-ch" id="svCh"><li class="chip"><svg><use href="#i-wa"/></svg>WhatsApp</li><li class="chip"><svg><use href="#i-tg"/></svg>Telegram</li><li class="chip"><svg><use href="#i-ig"/></svg>Instagram</li><li class="chip"><svg><use href="#i-web"/></svg>Сайт</li></ul>
+<div class="sv-bars mono" id="svBars"><p>Обращения</p><p>Записи</p><p>Вернулись</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 06 · кульминация: тёмное окно во весь экран -->
+<section class="dark-sec" id="peak">
+<div class="dwin" id="peakWin" data-glhost="beam">
+<p class="d peak-t" id="peakT">{{PEAK}}</p>
+<div class="peak-chat chat">
+<p class="msg g t" id="kruto">Круто?</p>
+<p class="who l" id="replyWho">LIA</p>
+<p class="msg l t" id="reply">Тогда знакомьтесь: LIA — опыт лидеров ниши, настроенный под ваш бренд!</p>
+</div>
+</div>
+</section>
+
+<!-- 07 · экспертиза -->
+<section class="sec" id="ekspertiza">
+<div class="rule"><span class="mono">экспертиза</span><span class="mono">LIA / 07</span></div>
+<div class="two">
+<h2 class="h" data-lines>{{H_ekspertiza}}</h2>
+<div class="xp" data-fade>{{XP_LIST}}</div>
+</div>
+{{TIPS}}
+</section>
+
+<!-- 08 · кому подойдёт -->
+<section class="sec" id="komu">
+<div class="rule"><span class="mono">кому подойдёт</span><span class="mono">LIA / 08</span></div>
+<div class="fit">
+<div class="fit-col g bg-bend" data-reveal>{{FIT_A}}</div>
+<div class="fit-col fit-no" data-reveal>{{FIT_B}}</div>
+</div>
+<p class="t fit-foot" data-fade>{{FIT_FOOT}}</p>
+</section>
+
+<!-- 09 · кто мы -->
+<section class="sec" id="kto">
+<div class="rule"><span class="mono">кто мы</span><span class="mono">LIA / 09</span></div>
+<h2 class="h sec-h" data-lines>{{H_kto}}</h2>
+<div class="two who-grid">
+<figure class="duo">
+<div class="duo-pic" data-reveal><img src="img/founders.webp" alt="Эстер Гомельская и Арина Чоботова, основательницы EST.EPIL"></div>
+<figcaption><p>Эстер&nbsp;Гомельская и&nbsp;Арина&nbsp;Чоботова</p><p class="mono">{{KTO_CAP}}</p></figcaption>
+<p class="who-links mono"><a href="#est-epil">EST.EPIL</a><a href="#instagram-est-epil">Instagram EST.EPIL</a><a href="#instagram-lia">Instagram LIA</a></p>
+</figure>
+{{LETTER}}
+</div>
+</section>
+
+<!-- 10 · как LIA ведёт гостя -->
+<section class="sec flow-sec" id="kak">
+<div class="rule"><span class="mono">как работает</span><span class="mono">LIA / 10</span></div>
+<div class="two">
+<h2 class="h" data-lines>{{H_kak}}</h2>
+<p class="flow-lead" data-fade>{{KAK_LEAD}}</p>
+</div>
+<div class="flow" id="flow">
+<svg class="flow-svg" viewBox="0 0 1392 560" fill="none" aria-hidden="true">
+<g class="fi"><path d="M250 172 C 420 172 420 290 540 290"/><path d="M250 250 C 400 250 440 290 540 290"/><path d="M250 330 C 400 330 440 290 540 290"/><path d="M250 408 C 420 408 420 290 540 290"/></g>
+<g class="fk"><path d="M696 78 L 696 134"/></g>
+<g class="fo"><path d="M852 290 C 980 290 980 212 1120 212"/><path d="M852 290 L 1120 290"/><path d="M852 290 C 980 290 980 368 1120 368"/></g>
+<circle class="ring" cx="696" cy="290" r="156"/><circle class="ring r2" cx="696" cy="290" r="214"/>
+</svg>
+<div class="fl fl-in"><p class="mono">Гость пишет:</p><ul><li class="chip"><svg><use href="#i-wa"/></svg>WhatsApp</li><li class="chip"><svg><use href="#i-tg"/></svg>Telegram</li><li class="chip"><svg><use href="#i-ig"/></svg>Instagram</li><li class="chip"><svg><use href="#i-web"/></svg>Сайт</li></ul></div>
+<div class="fl fl-know"><p class="mono">LIA знает:</p><ul><li class="chip">Тон студии</li><li class="chip">Аппараты и&nbsp;противопоказания</li><li class="chip">Историю гостя</li></ul></div>
+<div class="fl fl-out"><p class="mono">LIA делает:</p><ul><li class="chip">Запись в&nbsp;YCLIENTS</li><li class="chip">Сложное — администратору</li><li class="chip">Отчёт владельцу</li></ul></div>
+<div class="orb" id="orb"><svg viewBox="60 14 414 276" fill="currentColor" aria-label="LIA"><use href="#logo"/></svg><p class="mono">отвечает и&nbsp;записывает</p></div>
+</div>
+<p class="rule-txt" data-fade><i></i>{{KAK_RULE}}</p>
+</section>
+
+<!-- 11 · пять шагов -->
+<section class="sec" id="shagi">
+<div class="rule"><span class="mono">пять шагов</span><span class="mono">LIA / 11</span></div>
+<div class="steps">
+<nav class="st-nav" id="stNav">{{ST_NAV}}</nav>
+<div class="st-body">{{ST_ITEMS}}</div>
+</div>
+</section>
+
+<!-- 12 · как учится -->
+<section class="sec" id="uchitsya">
+<div class="rule"><span class="mono">учится и настраивается</span><span class="mono">LIA / 12</span></div>
+<h2 class="h sec-h" data-lines>{{H_uchitsya}}</h2>
+<div class="two lrn">
+<div class="why-t"><h3 class="t" data-lines>{{LRN1_H}}</h3><div data-fade>{{LRN1_P}}</div></div>
+<div class="orbit" data-orbit><svg viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="150" class="o1"/><circle cx="200" cy="200" r="150" class="o2" pathLength="1"/><g id="orbDot"><circle cx="200" cy="50" r="6"/></g></svg>{{CYCLE}}</div>
+</div>
+<div class="two lrn">
+<div class="why-t"><h3 class="t" data-lines>{{LRN2_H}}</h3><div data-fade>{{LRN2_P}}</div></div>
+<div class="prof-win g bg-green-wave" data-reveal><div class="prof">{{PROFILE}}</div></div>
+</div>
+</section>
+
+<!-- 13 · подключить: тёмное окно -->
+<section class="dark-sec" id="zayavka">
+<div class="dwin cta" id="ctaWin" data-glhost="arc">
+<h2 class="d" data-lines>{{H_zayavka}}</h2>
+<p class="t cta-lead" data-lines>{{CTA_LEAD}}</p>
+{{CTA_STEPS}}
+<div class="cta-foot" data-fade><a class="btn btn-xl magnet" target="_blank" rel="noopener" href="{{TG_cta}}">оставить заявку и&nbsp;узнать стоимость</a><p>{{CTA_NOTE}}</p></div>
+</div>
+</section>
+
+<!-- 14 · вопросы -->
+<section class="sec" id="voprosy">
+<div class="rule"><span class="mono">вопросы</span><span class="mono">LIA / 14</span></div>
+<h2 class="d faq-h" data-lines>{{H_voprosy}}</h2>
+<div class="faq-list" id="faqList">{{FAQS}}</div>
+<div class="faq-card g bg-bend" id="faqCard" aria-hidden="true"><p class="mono" id="faqCardN"></p><div class="faq-card-t" id="faqCardT"></div></div>
+</section>
+
+</main>
+
+<footer class="ft">
+<div class="rule"><span class="mono">контакты</span><span class="mono">LIA</span></div>
+<div class="ft-row">
+<div class="ft-brand"><p>AI-администратор с&nbsp;опытом лучших сервисных студий</p><a class="btn" target="_blank" rel="noopener" href="{{TG_footer}}">Оставить заявку</a></div>
+<nav><p class="mono">разделы</p><a href="#primery">Примеры</a><a href="#kak">Как работает</a><a href="#kto">Кто мы</a><a href="#voprosy">Вопросы</a></nav>
+<nav><p class="mono">контакты</p><a target="_blank" rel="noopener" href="{{TG_footer}}">Telegram</a><a href="#instagram-lia">Instagram*</a></nav>
+</div>
+<svg class="ft-logo" viewBox="60 14 414 276" fill="currentColor" aria-label="LIA"><use href="#logo"/></svg>
+<p class="ft-legal mono"><a href="https://lia.space/privacy/">политика конфиденциальности</a><a href="https://lia.space/terms/">пользовательское соглашение</a><span>* Instagram принадлежит компании Meta, признанной экстремистской организацией и&nbsp;запрещённой на&nbsp;территории РФ</span></p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
