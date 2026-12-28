@@ -19,5 +19,5 @@ for i,(n,d,g,r,s,w) in enumerate(V,1):
 main{{padding:clamp(28px,5vw,72px) var(--pad) 80px;max-width:1720px;margin:auto}}h1{{font-size:clamp(34px,5vw,76px)}}.i{{max-width:44em;margin:18px 0 clamp(32px,4vw,60px)}}
 .g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(36px,4vw,64px) clamp(20px,2.4vw,40px)}}
 .pic{{display:block;border:1px solid #DFDFDF}}img{{display:block;width:100%;height:auto}}h2{{font-size:26px;font-weight:600;margin:16px 0 6px}}h2 a{{text-decoration:none}}h2 a:hover{{text-decoration:underline;text-underline-offset:5px}}article p{{max-width:38em}}.s{{font-size:15px;color:#5E5E5E;margin-top:6px}}
-</style></head><body><main><h1>8 первых экранов</h1><p class="i">Все варианты живые: откройте, подвигайте курсором, на телефоне проведите пальцем. Тексты взяты с лендинга, цвета и шрифты из брендбука.</p><div class="g">
+</style></head><body><main><h1>8 первых экранов</h1><p class="i">Все варианты живые: откройте, подвигайте курсором, на телефоне проведите пальцем. Тексты взяты с лендинга, цвета и шрифты из брендбука.</p><p class="i"><a href="planet.html">«Планета» в восьми цветах</a>: цвета переключаются кружками внизу.</p><div class="g">
 {c}</div></main></body></html>''')

@@ -25,10 +25,11 @@ HDR=f'''<header class="hdr"><a href="{LAND}" aria-label="LIA"><svg viewBox="60 1
 <a class="btn" target="_blank" rel="noopener" href="{BOT}">Оставить заявку</a></header>'''
 HEAD='''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <script>document.documentElement.classList.add('js')</script><title>%s</title><link rel="icon" href="favicon.svg"><link rel="preload" href="fonts/Raleway.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="base.css">'''
-for i,n in enumerate(NAMES,1):
-    t=(S/f'{i}.html').read_text()
-    t=re.sub(r'\{\{(\w+)\}\}',lambda m:HDR if m[1]=='HDR' else P[m[1]],t)
+def page(src,out,title,bar,name):
+    t=re.sub(r'\{\{(\w+)\}\}',lambda m:HDR if m[1]=='HDR' else P[m[1]],(S/src).read_text())
     css,body,js=t.split('<!--=-->')
-    bar=''.join(f'<a href="{k}.html"{" aria-current=page" if k==i else ""}>{k}</a>' for k in range(1,9))
-    (O/f'{i}.html').write_text(HEAD%f'LIA · первый экран {i}: {n}'+f'<style>{css}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">{LOGO}</svg>\n{body}\n<nav class="bar" aria-label="Варианты">{bar}<b>{n}</b><a class="all" href="./">Все варианты</a></nav>\n<script src="base.js"></script>\n<script>{js}</script></body></html>\n')
+    (O/out).write_text(HEAD%title+f'<style>{css}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">{LOGO}</svg>\n{body}\n<nav class="bar" aria-label="Варианты">{bar}<b>{name}</b><a class="all" href="./">Все варианты</a></nav>\n<script src="base.js"></script>\n<script>{js}</script></body></html>\n')
+for i,n in enumerate(NAMES,1):
+    page(f'{i}.html',f'{i}.html',f'LIA · первый экран {i}: {n}',''.join(f'<a href="{k}.html"{" aria-current=page" if k==i else ""}>{k}</a>' for k in range(1,9)),n)
+page('planet.html','planet.html','LIA · Планета в разных цветах',''.join(f'<a class="sw" href="#{k}"><i></i></a>' for k in range(1,9)),'')
 print('ok')
