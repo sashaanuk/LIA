@@ -1,0 +1,223 @@
+/* =====================================================================
+   LIA · версия 4. Блоки, которые Саша выбрала из трёх версий (сборка от 28.12).
+   Этот файл подключён после style.css и меняет только выбранные блоки:
+   «Картина целиком», подсказки, «Подойдёт», схема, вопросы, подвал.
+   Телефонные версии подсказок и схемы остались прежними (из style.css).
+   ===================================================================== */
+/* Один цвет страницы: светло-серая бумага. Белыми остаются только карточки и плашки, поэтому они читаются как объекты. */
+:root{--paper:#F1F1F1;--paper2:#F1F1F1;--haze:#E6E6E6;--night2:#04060E}
+
+/* =====================================================================
+   «Вы видите картину целиком»: синее окно, синие полоски
+   ===================================================================== */
+.board.board-blue{--shade:6,10,24;--dim:.5;padding:clamp(20px,3.3vw,50px);border-radius:clamp(24px,2.1vw,32px)}
+.board-blue .board-in{border-radius:20px;padding:clamp(20px,2.3vw,34px);box-shadow:0 50px 80px -40px rgba(4,10,60,.6)}
+.board-blue .board-ch svg{filter:none}
+.board-blue .board-ch i,.board-blue .board-m i::after{background:var(--btn)}
+
+/* =====================================================================
+   «Подойдёт / Не подойдёт»: два окна
+   ===================================================================== */
+.fit.tone .wrap{padding-block:var(--sec)}
+.fit.tone .fit-grid{margin-inline:0;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(12px,1.6vw,24px)}
+.fit.tone .fit-col{padding:clamp(26px,3.3vw,50px);min-height:clamp(380px,37vw,560px);justify-content:space-between;border-radius:28px}
+.fit.tone .fit-col h2::before{display:none}
+.fit-yes.grain{--dim:.44}
+.fit-yes > p{color:#fff;font-size:var(--fs-h3) !important;font-weight:600;line-height:1.2 !important;letter-spacing:-.005em !important;max-width:25em !important;text-wrap:balance}
+.fit.tone .fit-no{border:1px solid var(--line);color:var(--ink-2)}
+.fit-no h2{color:var(--ink-3)}
+.fit.tone .fit-no li{max-width:none}
+.fit.tone .fit-foot{margin:clamp(40px,6vw,96px) 0 0;padding:0;border:0}
+@media (max-width:899px){
+  .fit.tone .fit-grid{grid-template-columns:minmax(0,1fr)}
+  .fit.tone .fit-col{min-height:300px;gap:36px;border-radius:24px}
+  .fit.tone .fit-no{min-height:0}
+  .fit.tone .fit-no .dash li{padding-left:0}
+}
+
+/* =====================================================================
+   Подсказки практиков: три белые карточки, под курсором по ним идёт голубой свет
+   (на телефоне осталась прежняя лента-переписка)
+   ===================================================================== */
+@media (min-width:900px){
+  #ekspertiza .tips{margin:clamp(64px,9vw,140px) 0 0;border:0}
+  #ekspertiza .tips-h{padding:0;border:0}
+  #ekspertiza .tips-lead{padding:18px 0 0;border:0;max-width:60em;font-size:var(--fs-b);line-height:1.55;color:var(--ink-2)}
+  #ekspertiza .tips-grid{gap:clamp(14px,1.6vw,24px);margin-top:clamp(32px,3.4vw,50px)}
+  #ekspertiza .tips-grid .tip{border:0;background:#fff;border-radius:clamp(22px,1.9vw,28px);padding:clamp(22px,2.1vw,32px) clamp(22px,2.1vw,32px) clamp(28px,2.7vw,40px);min-height:clamp(240px,20vw,300px);justify-content:space-between;gap:40px;box-shadow:inset 0 0 0 1px var(--line);transition:background .4s,color .4s,box-shadow .4s,transform .6s var(--expo)}
+  #ekspertiza .tips-grid .tip > .mono{padding:8px 16px;border-radius:999px;background:var(--btn);color:#fff}
+  #ekspertiza .tips-grid .tip > p:last-child{font-size:var(--fs-b);line-height:1.55;color:inherit}
+  #ekspertiza .tips-note{grid-column:1 / -1;display:flex;align-items:center;gap:14px;max-width:32em;margin-top:clamp(10px,1.2vw,14px);padding:0;border:0;font-size:var(--fs-b);line-height:1.4;color:var(--ink-2)}
+  #ekspertiza .tips-note i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn);color:#fff}
+}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  /* тот же голубой свет под курсором, что у карточек «Что мешает бизнесу расти?» */
+  #ekspertiza .tips-grid .tip{position:relative;overflow:hidden;isolation:isolate}
+  #ekspertiza .tips-grid .tip::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),var(--sky),transparent 70%);opacity:0;transition:opacity .5s}
+  #ekspertiza .tips-grid .tip::after{content:'';position:absolute;inset:0;z-index:-1;background-image:var(--noise);mix-blend-mode:overlay;opacity:0;transition:opacity .5s}
+  #ekspertiza .tips-grid:hover .tip::before{opacity:.75}
+  #ekspertiza .tips-grid:hover .tip::after{opacity:.5}
+}
+
+/* =====================================================================
+   «Как LIA ведёт гостя»: серая схема со сферой, собирается по прокрутке (шире 1100px)
+   ===================================================================== */
+.flow2{display:none}
+@media (min-width:1101px){
+  #kak .flow{display:none}
+  #kak .head{margin-bottom:clamp(20px,3vh,40px)}
+  #kak.is-pin .wrap{padding-block:0}
+  #kak.is-pin .flow-track{height:250vh}
+  #kak.is-pin .flow-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:72px}
+  .flow2{display:block;position:relative;container-type:inline-size;width:100%;max-width:calc((100vh - 310px) * 2.4857);aspect-ratio:1392 / 560;margin:0 auto clamp(14px,3vh,36px)}
+  .flow2 > *{--r:calc(100cqw / 139.2)}
+  .f2-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .f2-svg path,.f2-svg .f2-ring{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.5}
+  .f2-svg .f2-r2{display:none}
+  .f2{position:absolute}
+  .f2 > .mono{margin-bottom:calc(1.4 * var(--r));color:var(--ink-2)}
+  .f2 ul{display:flex;flex-direction:column;align-items:flex-start;gap:calc(2.8 * var(--r))}
+  .flow2 .chip{height:calc(5 * var(--r));min-height:0;padding:0 calc(2 * var(--r));gap:calc(1 * var(--r));font-size:var(--fs-s);line-height:1.4;letter-spacing:.02em;background:#fff;box-shadow:0 1px 0 rgba(30,30,29,.04);will-change:transform}
+  .flow2 .chip svg{width:calc(1.9 * var(--r));height:calc(1.9 * var(--r))}
+  .f2-in{left:calc(8 * var(--r));top:calc(11.4 * var(--r))}
+  .f2-know{left:0;right:0;top:calc(-1 * var(--r));display:flex;flex-direction:column;align-items:center}
+  .f2-know ul{flex-direction:row;gap:calc(1 * var(--r))}
+  .f2-out{left:calc(112 * var(--r));top:calc(15.4 * var(--r))}
+  .f2-in > .mono,.f2-know > .mono,.f2-out > .mono{height:calc(1.7 * var(--r));line-height:calc(1.7 * var(--r))}
+  /* сфера из брендбука: мягкая зона медленно идёт по кругу, логотип стоит на месте */
+  .f2-orb{position:absolute;left:50%;top:calc(29 * var(--r));width:calc(27 * var(--r));height:calc(27 * var(--r));margin:calc(-13.5 * var(--r)) 0 0 calc(-13.5 * var(--r));border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(1.2 * var(--r));color:#000;isolation:isolate;animation:f2-breathe 5s ease-in-out infinite}
+  .f2-orb::before{content:'';position:absolute;inset:-4%;z-index:-1;border-radius:50%;background:url("img/core-sphere.webp") center / 100% 100% no-repeat;animation:f2-spin 48s linear infinite}
+  .f2-orb::after{content:'';position:absolute;inset:18% 6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(236,243,255,.94),rgba(214,229,255,.6) 55%,transparent)}
+  .f2-orb svg{height:calc(6 * var(--r));width:auto}
+  #kak .rule{margin-top:0}
+}
+@keyframes f2-spin{to{transform:rotate(360deg)}}
+@keyframes f2-breathe{50%{scale:1.045}}
+
+/* =====================================================================
+   «Частые вопросы»: таблица во всю ширину; под курсором строка темнеет,
+   рядом плывёт карточка с ответом
+   ===================================================================== */
+.faq-no{display:none}
+.faq-card{display:none}
+@media (min-width:900px){
+  #voprosy .faq-grid{display:block}
+  #voprosy .faq-grid h2{position:static;margin:0 0 var(--gap)}
+  #voprosy .faq{border-top:1px solid var(--line)}
+  #voprosy .faq:last-child{border-bottom:1px solid var(--line)}
+  #voprosy .faq-q{width:100%;margin:0;display:grid;grid-template-columns:clamp(64px,9.3vw,140px) minmax(0,1fr) auto;align-items:center;padding:clamp(18px,1.85vw,28px) 20px;border-radius:0;font-size:var(--fs-h3);font-weight:600;line-height:1.2;letter-spacing:-.005em;color:var(--ink);background:none;transition:color .3s}
+  #voprosy .faq-no{display:block;color:var(--ink-3);transition:color .3s}
+  #voprosy .faq-q::before{opacity:1;animation:none;background:#1E1E1D;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--expo)}
+  #voprosy .faq-a p,#voprosy .faq-a ul{padding:4px 20px 34px calc(clamp(64px,9.3vw,140px) + 20px);max-width:calc(clamp(64px,9.3vw,140px) + 44em)}
+}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  /* плюсы не нужны: ответ и так всплывает карточкой; строка по-прежнему раскрывается по клику */
+  #voprosy .faq-q > i{display:none}
+  #voprosy .faq-q{grid-template-columns:clamp(64px,9.3vw,140px) minmax(0,1fr)}
+  #voprosy .faq-q:hover{background:none;color:#fff}
+  #voprosy .faq-q:hover::before{transform:none;animation:none}
+  #voprosy .faq-q:hover .faq-no{color:rgba(255,255,255,.7)}
+  .faq-card.grain{display:block;position:fixed;left:0;top:0;z-index:90;width:clamp(340px,30vw,460px);padding:30px 34px 36px;border-radius:28px;--dim:.56;pointer-events:none;opacity:0;visibility:hidden;transform-origin:0 0;box-shadow:0 30px 80px rgba(0,0,0,.28);transition:opacity .35s,visibility 0s .35s}
+  .faq-card.grain.on{opacity:1;visibility:visible;transition:opacity .35s}
+  .faq-card > .mono{margin-bottom:22px;color:rgba(255,255,255,.8)}
+  .faq-card-t{font-size:var(--fs-b);line-height:1.4}
+  .faq-card-t p + p,.faq-card-t ul + p,.faq-card-t p + ul{margin-top:12px}
+  .faq-card-t li{position:relative;padding:3px 0 3px 24px}
+  .faq-card-t li::before{content:'';position:absolute;left:0;top:.95em;width:14px;height:1px;background:currentColor}
+  .faq-card-t a{color:inherit}
+}
+
+/* =====================================================================
+   Подвал: прежняя сетка (логотип, текст, кнопка, ссылки), под ней тёмная подложка с живым градиентом
+   ===================================================================== */
+.ft.ft-dark{background:var(--night2);color:#fff;isolation:isolate;--line:rgba(255,255,255,.2);--dot:#fff;--ink:#fff;--ink-2:rgba(255,255,255,.72);--logo:#F2F2F2}
+.ft-dark > .gl{z-index:-1}
+.ft-dark .btn{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.ft-dark :focus-visible{outline-color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  .f2-orb,.f2-orb::before{animation:none}
+  .js .board-blue:not(.in),.js .fit-grid:not(.in) .fit-col,.js .tips-grid:not(.in) .tip,.js .tips-grid:not(.in) .tips-note,.js .why:not(.in){opacity:1;transform:none}
+}
+
+/* =====================================================================
+   Экран загрузки: логотип и счётчик на тёмном фоне, затем экран растворяется
+   ===================================================================== */
+.pre{display:none}
+.is-pre .pre{display:block;position:fixed;inset:0;z-index:400;pointer-events:none}
+.is-pre body{overflow:hidden}
+.pre{background:var(--night2);transition:opacity .8s ease}
+.pre-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#F2F2F2}
+.pre-in svg{width:clamp(96px,8.6vw,130px);height:auto}
+.pre.out{opacity:0}
+.is-pre .hdr{visibility:hidden}
+
+/* =====================================================================
+   ЕДИНАЯ ТИПОГРАФИКА всего лендинга. Шкала из брендбука, других кеглей на странице нет:
+     дисплей  --fs-d  68   SemiBold  1.02   первый экран, «1000+», «Одним словом»
+     (первый экран целиком как у Наташи в brandbook-3: его размеры задаёт style.css)
+     заголовок --fs-h2 53  SemiBold  1.06   заголовки блоков и крупные фразы
+     подзаголовок --fs-h3 26 SemiBold 1.2   названия карточек, шагов, вопросов
+     лид      --fs-h3  26  Regular   1.35   вводный абзац под заголовком
+     текст    --fs-b   17  Regular   1.55 (абзацы) и 1.4 (списки, сообщения, плашки)
+     мелкий   --fs-s   15  Regular   1.4    примечания
+     моно     --fs-s   15  IBM Plex Mono 1.4, трекинг .04em: метки, подписи, кнопки
+   Трекинг: −.01em у 68 и 53, −.005em у полужирного 26, .005em у лида, .02em у текста.
+   ===================================================================== */
+body .d,body h1,body .kplus,body .peak .scrub{line-height:1.02;letter-spacing:-.01em}
+body h2,body .h2,body .scrub{line-height:1.06;letter-spacing:-.01em}
+body h3,body .h3,body .kruto,body .steps-nav b,body .fit-foot{font-size:var(--fs-h3);font-weight:600;line-height:1.2;letter-spacing:-.005em}
+body .lead,body .xp-list p{font-size:var(--fs-h3);font-weight:400;line-height:1.35;letter-spacing:.005em}
+/* абзацы */
+body #kto .letter p,body #kto .m-letter p:first-child,body .why-txt p,body .tips-lead,body .faq-a p,body .faq-a li,body .cta-steps p,body .cta-foot p{font-size:var(--fs-b);line-height:1.55;letter-spacing:.02em}
+/* списки, сообщения, плашки */
+body .msg,body .dash li,body .ben-col li,body .pain,body .qs li,body .rule,body .fit-col li,body .chip,body .tips-note,body .ft-main nav a,body .ft-brand p,body .board-in,body .step-txt li{font-size:var(--fs-b);line-height:1.4;letter-spacing:.02em}
+/* мелкий */
+body .note,body .cycle li,body .ft-legal,body .ft-note{font-size:var(--fs-s);line-height:1.4;letter-spacing:.02em}
+/* моно */
+body .mono,body .who,body .tag,body .hint,body .slots span,body .typing,body #kto .letter .sign,body .btn,body .stage-top{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:var(--fs-s);font-weight:400;letter-spacing:.04em}
+body .mono,body .who,body .tag,body .hint,body #kto .letter .sign{line-height:1.4}
+/* ссылки в тексте: одна толщина и один отступ подчёркивания */
+body a.link,body .who-links a,body .ft-legal a,body .fit-foot .link,body .faq-a a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media (min-width:1101px){
+  .flow2 .chip{font-size:var(--fs-s)}
+  .f2 > .mono{height:calc(1.7 * var(--r));line-height:calc(1.7 * var(--r))}
+}
+@media (min-width:1320px){.flow2 .chip{font-size:var(--fs-b)}}
+body .peak .msg{line-height:1.06}
+body .cta-steps p.mono{font-size:var(--fs-s);line-height:1.4;letter-spacing:.04em}
+
+/* Стопки карточек («Почему LIA не подведёт», «Как LIA учится»): карточки одной высоты,
+   поэтому верхняя закрывает нижнюю целиком и из-под неё ничего не торчит */
+@media (min-width:900px){
+  .why-stack{display:grid;grid-auto-rows:1fr}
+  .why-stack > .why{height:100%}
+}
+
+/* =====================================================================
+   ОДНО ПОЯВЛЕНИЕ на всю страницу: блок поднимается на 24px и проявляется.
+   Без поворотов, «шторок», пружин и переворотов. Соседние карточки идут с шагом .08s.
+   Остаются: печать переписок, линии блоков, счётчики и сборка схемы по прокрутке.
+   ===================================================================== */
+.js .why,.js .board-blue,.js .fit-grid .fit-col,.js .tips-grid .tip,.js .tips-grid .tips-note{transition:opacity .8s ease,transform .9s var(--expo),background .4s,color .4s,box-shadow .4s}
+.js .why:not(.in),.js .board-blue:not(.in),.js .fit-grid:not(.in) .fit-col,.js .tips-grid:not(.in) .tip,.js .tips-grid:not(.in) .tips-note{opacity:0;transform:translateY(24px)}
+.js .why.in{transform:none}
+.js .fit-grid:not(.in) .fit-col + .fit-col,.js .tips-grid:not(.in) .tip:nth-child(2){transition-delay:.08s}
+.js .tips-grid:not(.in) .tip:nth-child(3){transition-delay:.16s}
+/* заголовок первого экрана: слова поднимаются ровно, без поворота и пружины */
+.js .hero h1 .w{transform:translateY(.5em)}
+.js .hero.go h1 .w{transition:transform .9s var(--expo),opacity .6s}
+@media (max-width:899px){.js .why:not(.in){opacity:1;transform:none}}
+
+/* =====================================================================
+   «Кто мы»: блок целиком помещается в окно — заголовок в одну строку, фото по высоте окна
+   ===================================================================== */
+@media (min-width:900px){
+  #kto .wrap{padding-top:clamp(56px,7vh,110px)}
+  #kto .head{margin-bottom:clamp(24px,4vh,48px)}
+  #kto .head h2{max-width:none}
+  #kto .who-grid > *{padding-block:clamp(24px,3.6vh,48px) clamp(28px,4vh,56px)}
+  #kto .duo{width:min(100%,calc(min(46vh,520px) * .8))}
+  #kto .duo img{height:min(46vh,520px);aspect-ratio:auto}
+  #kto .letter{gap:clamp(14px,2vh,22px)}
+}
